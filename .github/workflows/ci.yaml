@@ -36,12 +36,14 @@ jobs:
       - name: Collect Workflow Telemetry
         uses: ycfreeman/workflow-telemetry-action@v3.0.2
       - name: Checkout Source
-        uses: actions/checkout@v6
-      - name: Setup server and wrk
+        uses: actions/checkout@v7
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: oha
+      - name: Setup server
         run: |
           cd djangotutorial
           docker compose up -d
-          sudo apt install wrk
-      - name: Run wrk
+      - name: Run oha
         run: |
-          wrk -c 100 -t 4 -d 30 http://127.0.0.1:8000/placeholder_api/comments_list
+          oha -z 30s http://127.0.0.1:8000/placeholder_api/comments_list
