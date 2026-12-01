@@ -46,4 +46,4 @@ jobs:
           docker compose up -d
       - name: Run oha
         run: |
-          oha -c 1 -z 30s http://127.0.0.1:8000/placeholder_api/comments_list
+          oha -z 30s http://127.0.0.1:8000/placeholder_api/comments_list
